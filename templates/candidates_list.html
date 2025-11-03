@@ -1,0 +1,254 @@
+{% extends "base.html" %} {% block content %}
+<div class="row">
+  <div class="col-md-12">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h3>👥 Кандидаты для вакансии</h3>
+        <h5 class="text-muted">"{{ vacancy.title }}"</h5>
+      </div>
+      <a
+        href="{{ url_for('employer_dashboard') }}"
+        class="btn btn-outline-secondary"
+      >
+        ← Назад к вакансиям
+      </a>
+    </div>
+
+    <!-- Информация о вакансии -->
+    <div class="card mb-4">
+      <div class="card-body">
+        <h5>🎯 Требования вакансии:</h5>
+        <div class="row">
+          <div class="col-md-8">
+            <p>
+              <strong>Описание:</strong> {{ vacancy.description or "Описание
+              отсутствует" }}
+            </p>
+          </div>
+          <div class="col-md-4">
+            <div class="card bg-light">
+              <div class="card-body">
+                <h6>OCEAN профиль:</h6>
+                <div class="vacancy-requirements">
+                  <div class="req-item">
+                    <span>Открытость:</span>
+                    <span class="badge bg-primary"
+                      >{{ "%.2f"|format(vacancy.required_openness) }}</span
+                    >
+                  </div>
+                  <div class="req-item">
+                    <span>Добросовестность:</span>
+                    <span class="badge bg-primary"
+                      >{{ "%.2f"|format(vacancy.required_conscientiousness)
+                      }}</span
+                    >
+                  </div>
+                  <div class="req-item">
+                    <span>Экстраверсия:</span>
+                    <span class="badge bg-primary"
+                      >{{ "%.2f"|format(vacancy.required_extraversion) }}</span
+                    >
+                  </div>
+                  <div class="req-item">
+                    <span>Доброжелательность:</span>
+                    <span class="badge bg-primary"
+                      >{{ "%.2f"|format(vacancy.required_agreeableness) }}</span
+                    >
+                  </div>
+                  <div class="req-item">
+                    <span>Нейротизм:</span>
+                    <span class="badge bg-primary"
+                      >{{ "%.2f"|format(vacancy.required_neuroticism) }}</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Список кандидатов -->
+    {% if candidates %}
+    <div class="row">
+      {% for candidate_data in candidates %}
+      <div class="col-md-6 mb-4">
+        <div class="card h-100 candidate-card">
+          <div
+            class="card-header d-flex justify-content-between align-items-center"
+          >
+            <h5 class="mb-0">👤 {{ candidate_data.candidate.name }}</h5>
+            <span
+              class="badge bg-{% if candidate_data.similarity > 80 %}success{% elif candidate_data.similarity > 60 %}warning{% else %}danger{% endif %}"
+            >
+              Совпадение: {{ "%.1f"|format(candidate_data.similarity) }}%
+            </span>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-6">
+                <h6>📊 Профиль кандидата:</h6>
+                <div class="candidate-scores">
+                  <div class="score-item">
+                    <span>Открытость:</span>
+                    <span
+                      >{{ "%.2f"|format(candidate_data.resume.openness) }}</span
+                    >
+                  </div>
+                  <div class="score-item">
+                    <span>Добросовестность:</span>
+                    <span
+                      >{{ "%.2f"|format(candidate_data.resume.conscientiousness)
+                      }}</span
+                    >
+                  </div>
+                  <div class="score-item">
+                    <span>Экстраверсия:</span>
+                    <span
+                      >{{ "%.2f"|format(candidate_data.resume.extraversion)
+                      }}</span
+                    >
+                  </div>
+                  <div class="score-item">
+                    <span>Доброжелательность:</span>
+                    <span
+                      >{{ "%.2f"|format(candidate_data.resume.agreeableness)
+                      }}</span
+                    >
+                  </div>
+                  <div class="score-item">
+                    <span>Нейротизм:</span>
+                    <span
+                      >{{ "%.2f"|format(candidate_data.resume.neuroticism)
+                      }}</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <canvas
+                  id="radar-{{ candidate_data.resume.id }}"
+                  width="200"
+                  height="200"
+                ></canvas>
+              </div>
+            </div>
+
+            <div class="mt-3">
+              <small class="text-muted">
+                <strong>📅 Дата анализа:</strong> {{
+                candidate_data.resume.analyzed_at.strftime('%d.%m.%Y %H:%M') }}
+              </small>
+            </div>
+          </div>
+          <div class="card-footer">
+            <div class="btn-group w-100" role="group">
+              <button type="button" class="btn btn-outline-success btn-sm">
+                📧 Связаться
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-info btn-sm"
+                onclick="showCandidateDetails({{ candidate_data.resume.id }})"
+              >
+                ℹ️ Подробнее
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        createCandidateRadarChart({{ candidate_data.resume.id }}, {
+            openness: {{ candidate_data.resume.openness }},
+            conscientiousness: {{ candidate_data.resume.conscientiousness }},
+            extraversion: {{ candidate_data.resume.extraversion }},
+            agreeableness: {{ candidate_data.resume.agreeableness }},
+            neuroticism: {{ candidate_data.resume.neuroticism }}
+        }, {
+            openness: {{ vacancy.required_openness }},
+            conscientiousness: {{ vacancy.required_conscientiousness }},
+            extraversion: {{ vacancy.required_extraversion }},
+            agreeableness: {{ vacancy.required_agreeableness }},
+            neuroticism: {{ vacancy.required_neuroticism }}
+        });
+      </script>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-warning text-center">
+      <h4>👥 Кандидаты не найдены</h4>
+      <p>Пока нет кандидатов с проанализированными видеовизитками.</p>
+      <p class="mb-0">
+        Кандидаты появятся здесь после загрузки ими видеовизиток.
+      </p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+  function createCandidateRadarChart(canvasId, candidateScores, vacancyScores) {
+    const ctx = document.getElementById(`radar-${canvasId}`).getContext("2d");
+
+    new Chart(ctx, {
+      type: "radar",
+      data: {
+        labels: [
+          "Открытость",
+          "Добросовестность",
+          "Экстраверсия",
+          "Доброжелательность",
+          "Нейротизм",
+        ],
+        datasets: [
+          {
+            label: "Кандидат",
+            data: [
+              candidateScores.openness,
+              candidateScores.conscientiousness,
+              candidateScores.extraversion,
+              candidateScores.agreeableness,
+              candidateScores.neuroticism,
+            ],
+            backgroundColor: "rgba(54, 162, 235, 0.2)",
+            borderColor: "rgba(54, 162, 235, 1)",
+            borderWidth: 2,
+          },
+          {
+            label: "Требования",
+            data: [
+              vacancyScores.openness,
+              vacancyScores.conscientiousness,
+              vacancyScores.extraversion,
+              vacancyScores.agreeableness,
+              vacancyScores.neuroticism,
+            ],
+            backgroundColor: "rgba(255, 99, 132, 0.2)",
+            borderColor: "rgba(255, 99, 132, 1)",
+            borderWidth: 2,
+            borderDash: [5, 5],
+          },
+        ],
+      },
+      options: {
+        scales: {
+          r: {
+            beginAtZero: true,
+            max: 1,
+          },
+        },
+      },
+    });
+  }
+
+  function showCandidateDetails(resumeId) {
+    alert(
+      "Подробная информация о кандидате #" +
+        resumeId +
+        "\nЗдесь может быть расширенная информация о кандидате."
+    );
+  }
+</script>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %} {% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header text-center">
+        <h3>📹 Загрузка видеовизитки</h3>
+      </div>
+      <div class="card-body">
+        <div class="alert alert-info">
+          <h6>💡 Информация о загрузке:</h6>
+          <ul class="mb-0">
+            <li>Поддерживаемые форматы: MP4, AVI, MOV, MKV</li>
+            <li>Максимальный размер файла: 100MB</li>
+            <li>
+              Система проанализирует видео и определит ваш OCEAN профиль
+              личности
+            </li>
+          </ul>
+        </div>
+
+        <form id="uploadForm" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label for="videoFile" class="form-label"
+              >Выберите видео файл</label
+            >
+            <input
+              class="form-control"
+              type="file"
+              id="videoFile"
+              name="video"
+              accept="video/mp4,video/avi,video/mov,video/mkv"
+              required
+            />
+          </div>
+
+          <div class="progress mb-3" style="display: none">
+            <div
+              class="progress-bar progress-bar-striped progress-bar-animated"
+              role="progressbar"
+              style="width: 0%"
+            ></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100">
+            📤 Загрузить и проанализировать
+          </button>
+        </form>
+
+        <div id="results" class="mt-4" style="display: none">
+          <h4>🎉 Анализ завершен!</h4>
+          <div class="alert alert-success">
+            <strong>✅ Видео успешно проанализировано</strong>
+          </div>
+
+          <div id="transcriptionResult" class="mb-3"></div>
+          <div id="oceanResults"></div>
+
+          <div class="text-center mt-3">
+            <a
+              href="{{ url_for('candidate_dashboard') }}"
+              class="btn btn-success"
+            >
+              📊 Перейти к моим визиткам
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

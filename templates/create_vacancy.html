@@ -1,0 +1,172 @@
+{% extends "base.html" %} {% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header text-center">
+        <h3>➕ Создание вакансии</h3>
+      </div>
+      <div class="card-body">
+        <form id="createVacancyForm">
+          <div class="mb-3">
+            <label for="title" class="form-label">Название вакансии *</label>
+            <input
+              type="text"
+              class="form-control"
+              id="title"
+              name="title"
+              placeholder="Например: Менеджер по продажам"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label for="description" class="form-label"
+              >Описание вакансии</label
+            >
+            <textarea
+              class="form-control"
+              id="description"
+              name="description"
+              rows="4"
+              placeholder="Опишите обязанности, требования и условия работы..."
+            ></textarea>
+          </div>
+
+          <hr />
+
+          <h5 class="mb-3">🎯 Требуемый OCEAN профиль личности</h5>
+          <p class="text-muted mb-4">
+            Укажите желаемые значения для каждого параметра личности (от 0 до 1)
+          </p>
+
+          <!-- Слайдеры для OCEAN параметров -->
+          <div class="ocean-sliders">
+            {% set traits = [ ('openness', 'Открытость', 'Креативность,
+            любознательность vs консервативность'), ('conscientiousness',
+            'Добросовестность', 'Организованность, ответственность vs
+            спонтанность'), ('extraversion', 'Экстраверсия', 'Общительность,
+            активность vs сдержанность'), ('agreeableness',
+            'Доброжелательность', 'Кооперативность, доверчивость vs
+            скептицизм'), ('neuroticism', 'Нейротизм', 'Эмоциональность,
+            тревожность vs стабильность') ] %} {% for trait_id, trait_name,
+            description in traits %}
+            <div class="mb-4">
+              <label for="{{ trait_id }}" class="form-label">
+                <strong>{{ trait_name }}</strong>
+                <small class="text-muted d-block">{{ description }}</small>
+              </label>
+              <input
+                type="range"
+                class="form-range"
+                id="{{ trait_id }}"
+                name="{{ trait_id }}"
+                min="0"
+                max="1"
+                step="0.1"
+                value="0.5"
+              />
+              <div class="d-flex justify-content-between">
+                <small>Низкая</small>
+                <small>Средняя</small>
+                <small>Высокая</small>
+              </div>
+              <div class="text-center mt-1">
+                <span class="badge bg-secondary" id="{{ trait_id }}Value"
+                  >0.5</span
+                >
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+
+          <div class="mt-4">
+            <button type="submit" class="btn btn-primary w-100">
+              ✅ Создать вакансию
+            </button>
+            <a
+              href="{{ url_for('employer_dashboard') }}"
+              class="btn btn-outline-secondary w-100 mt-2"
+            >
+              ❌ Отмена
+            </a>
+          </div>
+        </form>
+
+        <div
+          id="successMessage"
+          class="alert alert-success mt-3 text-center"
+          style="display: none"
+        >
+          <h5>✅ Вакансия успешно создана!</h5>
+          <p>Перенаправление в личный кабинет...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Обновление значений слайдеров
+  const sliders = [
+    "openness",
+    "conscientiousness",
+    "extraversion",
+    "agreeableness",
+    "neuroticism",
+  ];
+  sliders.forEach((sliderId) => {
+    const slider = document.getElementById(sliderId);
+    const valueSpan = document.getElementById(sliderId + "Value");
+
+    slider.addEventListener("input", function () {
+      valueSpan.textContent = this.value;
+      valueSpan.className = `badge bg-${
+        this.value > 0.7 ? "success" : this.value > 0.3 ? "warning" : "danger"
+      }`;
+    });
+  });
+
+  // Обработка формы
+  document
+    .getElementById("createVacancyForm")
+    .addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const formData = {
+        title: document.getElementById("title").value,
+        description: document.getElementById("description").value,
+        openness: document.getElementById("openness").value,
+        conscientiousness: document.getElementById("conscientiousness").value,
+        extraversion: document.getElementById("extraversion").value,
+        agreeableness: document.getElementById("agreeableness").value,
+        neuroticism: document.getElementById("neuroticism").value,
+      };
+
+      try {
+        const response = await fetch("/vacancy/create", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          document.getElementById("successMessage").style.display = "block";
+          document.getElementById("createVacancyForm").style.display = "none";
+
+          setTimeout(() => {
+            window.location.href = "/employer/dashboard";
+          }, 2000);
+        } else {
+          alert("Ошибка при создании вакансии");
+        }
+      } catch (error) {
+        console.error("Error:", error);
+        alert("Ошибка при создании вакансии");
+      }
+    });
+</script>
+{% endblock %}

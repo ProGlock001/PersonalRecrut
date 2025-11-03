@@ -1,0 +1,303 @@
+{% extends "base.html" %} {% block content %}
+<div class="row">
+  <!-- Левая колонка - информация о сайте -->
+  <div class="col-lg-6 mb-4">
+    <div class="card h-100">
+      <div class="card-header bg-transparent border-0">
+        <h2 class="text-primary mb-3">🚀 PersonalRecrut</h2>
+        <p class="lead">
+          Инновационная система анализа личности по видеовизиткам
+        </p>
+      </div>
+      <div class="card-body">
+        <!-- Преимущества -->
+        <div class="feature-item mb-4">
+          <div class="d-flex align-items-center mb-3">
+            <div class="feature-icon me-3">
+              <span class="display-6">🎯</span>
+            </div>
+            <div>
+              <h5 class="mb-1">Точный анализ личности</h5>
+              <p class="text-muted mb-0">
+                OCEAN модель на основе AI-алгоритмов
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-item mb-4">
+          <div class="d-flex align-items-center mb-3">
+            <div class="feature-icon me-3">
+              <span class="display-6">📊</span>
+            </div>
+            <div>
+              <h5 class="mb-1">Детальная аналитика</h5>
+              <p class="text-muted mb-0">5 ключевых параметров личности</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-item mb-4">
+          <div class="d-flex align-items-center mb-3">
+            <div class="feature-icon me-3">
+              <span class="display-6">⚡</span>
+            </div>
+            <div>
+              <h5 class="mb-1">Быстрый результат</h5>
+              <p class="text-muted mb-0">Анализ за несколько минут</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- OCEAN модель -->
+        <div class="ocean-info mt-4 p-3 bg-light rounded">
+          <h6 class="text-center mb-3">📈 OCEAN модель личности</h6>
+          <div class="row text-center">
+            <div class="col-4 mb-2">
+              <div class="ocean-badge bg-primary text-white rounded p-2">
+                <small><strong>O</strong><br />Открытость</small>
+              </div>
+            </div>
+            <div class="col-4 mb-2">
+              <div class="ocean-badge bg-success text-white rounded p-2">
+                <small><strong>C</strong><br />Сознательность</small>
+              </div>
+            </div>
+            <div class="col-4 mb-2">
+              <div class="ocean-badge bg-info text-white rounded p-2">
+                <small><strong>E</strong><br />Экстраверсия</small>
+              </div>
+            </div>
+            <div class="col-6 mb-2">
+              <div class="ocean-badge bg-warning text-dark rounded p-2">
+                <small><strong>A</strong><br />Доброжелательность</small>
+              </div>
+            </div>
+            <div class="col-6 mb-2">
+              <div class="ocean-badge bg-danger text-white rounded p-2">
+                <small><strong>N</strong><br />Нейротизм</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Статистика -->
+        <div class="stats-row mt-4">
+          <div class="row text-center">
+            <div class="col-4">
+              <div class="stat-item">
+                <h4 class="text-primary mb-1">500+</h4>
+                <small class="text-muted">Анализов</small>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="stat-item">
+                <h4 class="text-success mb-1">95%</h4>
+                <small class="text-muted">Точность</small>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="stat-item">
+                <h4 class="text-info mb-1">50+</h4>
+                <small class="text-muted">Компаний</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Правая колонка - формы -->
+  <div class="col-lg-6">
+    <div class="card">
+      <div class="card-header text-center">
+        <h3>🎬 Начните сейчас</h3>
+        <p class="mb-0">Присоединяйтесь к платформе</p>
+      </div>
+      <div class="card-body">
+        <!-- Переключатель форм -->
+        <div class="text-center mb-4">
+          <div class="btn-group" role="group">
+            <button
+              type="button"
+              class="btn btn-outline-primary active"
+              id="loginTab"
+            >
+              Вход
+            </button>
+            <button
+              type="button"
+              class="btn btn-outline-primary"
+              id="registerTab"
+            >
+              Регистрация
+            </button>
+          </div>
+        </div>
+
+        <!-- Форма входа -->
+        <div id="loginFormContainer">
+          <h5 class="text-center mb-3">Вход в систему</h5>
+          <form id="loginForm">
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" class="form-control" id="email" required />
+            </div>
+            <div class="mb-3">
+              <label for="password" class="form-label">Пароль</label>
+              <input
+                type="password"
+                class="form-control"
+                id="password"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn-primary w-100">
+              <i class="fas fa-sign-in-alt me-2"></i>Войти
+            </button>
+          </form>
+        </div>
+
+        <!-- Форма регистрации -->
+        <div id="registerFormContainer" style="display: none">
+          <h5 class="text-center mb-3">Регистрация</h5>
+          <form id="registerForm">
+            <div class="mb-3">
+              <label for="reg_name" class="form-label">Имя</label>
+              <input type="text" class="form-control" id="reg_name" required />
+            </div>
+            <div class="mb-3">
+              <label for="reg_email" class="form-label">Email</label>
+              <input
+                type="email"
+                class="form-control"
+                id="reg_email"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="reg_password" class="form-label">Пароль</label>
+              <input
+                type="password"
+                class="form-control"
+                id="reg_password"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Роль</label>
+              <select class="form-select" id="reg_role" required>
+                <option value="candidate">👤 Кандидат</option>
+                <option value="employer">💼 Работодатель</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-success w-100">
+              <i class="fas fa-user-plus me-2"></i>Зарегистрироваться
+            </button>
+          </form>
+        </div>
+
+        <!-- Дополнительная информация -->
+        <div class="mt-4 text-center">
+          <div class="row">
+            <div class="col-6">
+              <small class="text-muted">
+                <i class="fas fa-shield-alt me-1"></i>Безопасно
+              </small>
+            </div>
+            <div class="col-6">
+              <small class="text-muted">
+                <i class="fas fa-clock me-1"></i>24/7 Доступ
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Дополнительная карточка с преимуществами -->
+    <div class="card mt-4 bg-gradient-primary text-white">
+      <div class="card-body text-center">
+        <h6><i class="fas fa-star me-2"></i>Почему выбирают нас?</h6>
+        <div class="row mt-3">
+          <div class="col-4">
+            <small><i class="fas fa-brain me-1"></i>AI Анализ</small>
+          </div>
+          <div class="col-4">
+            <small
+              ><i class="fas fa-chart-line me-1"></i>Подробные отчеты</small
+            >
+          </div>
+          <div class="col-4">
+            <small><i class="fas fa-users me-1"></i>Для всех</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Как это работает -->
+<div class="row mt-5">
+  <div class="col-12">
+    <div class="card">
+      <div class="card-header text-center">
+        <h4>🔄 Как это работает?</h4>
+      </div>
+      <div class="card-body">
+        <div class="row text-center">
+          <div class="col-md-3 mb-3">
+            <div class="step-item">
+              <div
+                class="step-number bg-primary rounded-circle text-white d-inline-flex align-items-center justify-content-center mb-2"
+                style="width: 50px; height: 50px"
+              >
+                <strong>1</strong>
+              </div>
+              <h6>Загрузите видео</h6>
+              <small class="text-muted">Запишите видеовизитку</small>
+            </div>
+          </div>
+          <div class="col-md-3 mb-3">
+            <div class="step-item">
+              <div
+                class="step-number bg-success rounded-circle text-white d-inline-flex align-items-center justify-content-center mb-2"
+                style="width: 50px; height: 50px"
+              >
+                <strong>2</strong>
+              </div>
+              <h6>AI Анализ</h6>
+              <small class="text-muted">Система анализирует личность</small>
+            </div>
+          </div>
+          <div class="col-md-3 mb-3">
+            <div class="step-item">
+              <div
+                class="step-number bg-info rounded-circle text-white d-inline-flex align-items-center justify-content-center mb-2"
+                style="width: 50px; height: 50px"
+              >
+                <strong>3</strong>
+              </div>
+              <h6>Получите отчет</h6>
+              <small class="text-muted">Детальный OCEAN профиль</small>
+            </div>
+          </div>
+          <div class="col-md-3 mb-3">
+            <div class="step-item">
+              <div
+                class="step-number bg-warning rounded-circle text-white d-inline-flex align-items-center justify-content-center mb-2"
+                style="width: 50px; height: 50px"
+              >
+                <strong>4</strong>
+              </div>
+              <h6>Найдите работу</h6>
+              <small class="text-muted">Подходящие вакансии</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
