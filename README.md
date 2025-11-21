@@ -1,72 +1,55 @@
-Video Analysis System
+# Video Analysis System
+
 Система анализа личности по видеовизиткам с использованием OCEAN модели (Big Five).
 
-🚀 Функциональность
-Загрузка MP4 видеовизиток с прогресс-баром
+# 🚀 Функциональность
+1.Загрузка MP4 видеовизиток с прогресс-баром
 
-Анализ личности по OCEAN модели (Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism)
+2.Анализ личности по OCEAN модели (Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism)
 
-Личный кабинет кандидата с результатами анализа
+3.Личный кабинет кандидата с результатами анализа
 
-Интерфейс работодателя для создания вакансий
+4.Интерфейс работодателя для создания вакансий
 
-Автоматический подбор кандидатов по схожести OCEAN профилей
+5.Автоматический подбор кандидатов по схожести OCEAN профилей
 
-Визуализация профилей личности через радар-чарты
+6.Визуализация профилей личности через радар-чарты
 
-📋 Требования
+# 📋 Требования
 Python 3.8+
 
 pip (менеджер пакетов Python)
 
-🛠 Установка и запуск
+# 🛠 Установка и запуск
 1. Клонирование репозитория
-bash
-git clone <repository-url>
-cd video-analysis-app
-2. Создание виртуального окружения
-bash
-# Создание виртуального окружения
-python -m venv venv
+   
+    git clone https://github.com/ProGlock001/PersonalRecrut
 
-# Активация виртуального окружения
-# Windows:
-venv\Scripts\activate
-# Mac/Linux:
-source venv/bin/activate
-3. Установка зависимостей
-bash
-pip install -r requirements.txt
-4. Запуск приложения
-bash
-python app.py
-5. Открытие в браузере
-Перейдите по адресу: http://localhost:5000
+    cd video-analysis-app
 
-📁 Структура проекта
-text
-video-analysis-app/
-├── app.py                 # Основное приложение Flask
-├── model.py              # Модель анализа OCEAN личности
-├── config.py             # Конфигурация приложения
-├── requirements.txt      # Зависимости Python
-├── database.db          # База данных SQLite (создается автоматически)
-├── templates/           # HTML шаблоны
-│   ├── base.html
-│   ├── index.html
-│   ├── candidate_dashboard.html
-│   ├── employer_dashboard.html
-│   ├── upload.html
-│   ├── create_vacancy.html
-│   └── candidates_list.html
-└── static/
-    ├── uploads/         # Папка для загружаемых видео
-    ├── css/
-    │   └── style.css
-    └── js/
-        └── main.js
-👥 Использование
+3. Создание виртуального окружения
+
+    python -m venv venv
+
+    Активация виртуального окружения
+
+        venv\Scripts\activate
+
+4. Установка зависимостей
+
+    pip install -r requirements.txt
+5. Запуск приложения
+
+    python app.py
+
+6. Открытие в браузере
+
+    Перейдите по адресу: http://localhost:5000
+
+# 👥 Использование
+
 Регистрация и вход
+
 Откройте http://localhost:5000
 
 Зарегистрируйтесь как кандидат или работодатель
@@ -75,19 +58,16 @@ video-analysis-app/
 
 Для кандидатов:
 Загрузите видеовизитку в формате MP4
-
 Просмотрите результаты анализа OCEAN профиля
-
 Отслеживайте свои видеовизитки в личном кабинете
 
 Для работодателей:
 Создайте вакансию с требуемым OCEAN профилем
-
 Просмотрите список подходящих кандидатов
-
 Анализируйте соответствие кандидатов требованиям вакансии
 
-🎯 OCEAN Модель личности
+# 🎯 OCEAN Модель личности
+
 Openness (Открытость) - креативность, любознательность
 
 Conscientiousness (Добросовестность) - организованность, ответственность
@@ -98,7 +78,8 @@ Agreeableness (Доброжелательность) - кооперативно�
 
 Neuroticism (Нейротизм) - эмоциональность, тревожность
 
-🔧 Технические особенности
+# 🔧 Технические особенности
+
 Backend: Flask + SQLAlchemy
 
 База данных: SQLite
@@ -109,39 +90,8 @@ Backend: Flask + SQLAlchemy
 
 Обработка видео: OpenCV
 
-🐛 Устранение неполадок
-Проблема: ModuleNotFoundError
-bash
-# Переустановите зависимости
-pip install -r requirements.txt
-Проблема: Ошибка базы данных
-bash
-# Удалите старую базу данных
-rm database.db
-# Перезапустите приложение
-python app.py
-Проблема: Порт занят
-bash
-# Запустите на другом порту
-python app.py --port=5001
-📝 Примечания
-Максимальный размер видеофайла: 100MB
-
 Поддерживаемые форматы: MP4, AVI, MOV, MKV
 
 Для анализа используется демо-версия модели
 
 Все данные хранятся локально
-
-👨‍💻 Разработка
-Для разработки с активированным виртуальным окружением:
-
-bash
-venv\Scripts\activate  # Windows
-source venv/bin/activate  # Mac/Linux
-
-# Установите зависимости для разработки
-pip install -r requirements.txt
-
-# Запустите в режиме разработки
-python app.py
